@@ -154,3 +154,30 @@ hover=false
 timer.scripts.OnUpdate(timer,0.01)
 assert(hud.h==100 and not close.visible)
 print("Mini, text only, hover, login and commands OK")
+
+UIParent=CreateFrame("Frame")
+UIParent:SetSize(1280,800)
+function proto:GetLeft() return self.left end
+function proto:GetTop() return self.top end
+local function drag(frame,x,y)
+    frame.left,frame.top=x,y
+    frame.scripts.OnDragStart(frame)
+    frame.scripts.OnDragStop(frame)
+end
+drag(hud,700,110)
+drag(win,240,740)
+hud,win,fold,close,map,timer=login()
+timer.scripts.OnUpdate(timer,0.01)
+local function at(f,x,y)
+    local p=f.point
+    assert(p[1]=="TOPLEFT" and p[2]==UIParent and p[3]=="TOPLEFT")
+    assert(math.abs(p[4]-x)<0.001 and math.abs(p[5]-y)<0.001)
+end
+at(hud,700,-690)
+at(win,240,-60)
+UIParent:SetSize(1920,1200)
+hud,win,fold,close,map,timer=login()
+timer.scripts.OnUpdate(timer,0.01)
+at(hud,1050,-1035)
+at(win,360,-90)
+print("Independent positions, compact HUD and resolution change OK")

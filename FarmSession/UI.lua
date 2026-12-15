@@ -1,6 +1,8 @@
 local _,F=...
 local L=F.L or function(s) return s end
-local function panel(w,h,x,y)
+local function panel(key,w,h,x,y)
+    local c=F.c
+    c.positions=c.positions or {}
     local p=CreateFrame("Frame",nil,UIParent,"BackdropTemplate")
     p:SetSize(w,h)
     p:SetPoint("CENTER",x,y)
@@ -13,7 +15,29 @@ local function panel(w,h,x,y)
     p:EnableMouse(true)
     p:RegisterForDrag("LeftButton")
     p:SetScript("OnDragStart",p.StartMoving)
-    p:SetScript("OnDragStop",p.StopMovingOrSizing)
+    local function bounds()
+        local scale=UIParent:GetEffectiveScale()/p:GetEffectiveScale()
+        return UIParent:GetWidth()*scale,UIParent:GetHeight()*scale
+    end
+    function p:RestorePosition()
+        local pos=c.positions[key]
+        if not pos then
+            return
+        end
+        local width,height=bounds()
+        self:ClearAllPoints()
+        self:SetPoint("TOPLEFT",UIParent,"TOPLEFT",pos.x*width,pos.y*height)
+    end
+    p:SetScript("OnDragStop",function(self)
+        self:StopMovingOrSizing()
+        local left,top=self:GetLeft(),self:GetTop()
+        if left and top then
+            local width,height=bounds()
+            c.positions[key]={x=left/width,y=top/height-1}
+            self:RestorePosition()
+        end
+    end)
+    p:RestorePosition()
     return p
 end
 local function button(p,x,y,w,label,fn)
@@ -131,8 +155,8 @@ end
 function F.ui()
     local c=F.c
     if c.free==nil then c.free=not c.live or c.live.free==true end
-    local hud=panel(374,304,340,150)
-    local win=panel(720,486,0,0)
+    local hud=panel("hud",374,304,340,150)
+    local win=panel("menu",720,486,0,0)
     win:Hide()
     local title=label(hud,12,10,144)
     local bare=false
@@ -187,6 +211,7 @@ function F.ui()
         end
         height=h
         hud:SetHeight(h)
+        hud:RestorePosition()
         body:SetHeight(h)
         footer:ClearAllPoints()
         footer:SetPoint("TOPLEFT",0,66-h)

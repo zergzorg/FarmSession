@@ -97,7 +97,7 @@ function F.navigate(id,panel,button,label)
     if not map then return nil,L("Откройте маршрут в его зоне") end
     local nav={id=id,map=map,index=1}
     if not tracker then
-        tracker=panel(382,91,0,-184)
+        tracker=panel("navigation",382,91,0,-184)
         tracker:SetFrameStrata("FULLSCREEN_DIALOG")
         tracker.title=label(tracker,10,9,355)
         tracker.pos=label(tracker,10,32,360)

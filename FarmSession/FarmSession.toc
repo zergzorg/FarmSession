@@ -4,7 +4,7 @@
 ## Author: zergzorg
 ## X-Website: https://github.com/zergzorg/FarmSession
 ## Notes-ruRU: Маршруты, добыча и оценка дохода
-## Version: 0.4.1
+## Version: 0.4.2
 ## OptionalDeps: Auctionator
 ## SavedVariables: FarmSessionDB
 ## SavedVariablesPerCharacter: FarmSessionChar

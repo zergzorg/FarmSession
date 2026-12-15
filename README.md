@@ -12,7 +12,7 @@
 
 ## First run
 
-1. Download **FarmSession-0.4.1.zip** from Releases. Extract it into `_forever_/Interface/AddOns`. Check for `FarmSession/FarmSession.toc` and restart the game.
+1. Download **FarmSession-0.4.2.zip** from Releases. Extract it into `_forever_/Interface/AddOns`. Check for `FarmSession/FarmSession.toc` and restart the game.
 2. Run an Auctionator scan or paste a CSV under Prices. Without an auction quote the tracker uses an imported price, vendor value or an unpriced label.
 3. Type `/fsfarm guide`. Pick Black Slayer in Blasted Lands and click **15 min trial**. For an unplanned trip use **Free farm** in `/fsfarm`.
 4. Compare routes after the run. Use `/fsfarm hud` to hide the tracker without stopping it. Try compact or text-only mode from the tracker.

@@ -48,7 +48,7 @@ function F.card(row)
     return lines
 end
 function F.makeBoard(panel,button,label,menu,apply)
-    local b=panel(1040,616,0,0)
+    local b=panel("guide",1040,616,0,0)
     b:Hide()
     local opt=F.c.guide
     local header=label(b,16,12,960)
@@ -253,6 +253,7 @@ function F.makeBoard(panel,button,label,menu,apply)
     return function()
         menu:Hide()
         b:SetScale(math.min(1,(UIParent:GetWidth()-20)/1040,(UIParent:GetHeight()-20)/616))
+        b:RestorePosition()
         b:Show()
         scan()
     end
